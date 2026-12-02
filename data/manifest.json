@@ -1,0 +1,20 @@
+{
+  "datasets": [
+    {
+      "name": "Pride and Prejudice",
+      "version": "Project Gutenberg ebook #1342",
+      "source": "https://www.gutenberg.org/ebooks/1342",
+      "download": "https://raw.githubusercontent.com/GITenberg/Pride-and-Prejudice_1342/master/1342-0.txt",
+      "selection": "English UTF-8 text between Gutenberg start and end markers",
+      "records": 1,
+      "files": [
+        {
+          "path": "data/pride_and_prejudice.txt",
+          "bytes": 724725,
+          "sha256": "48e0522844402a86a3ea98f0947ba85ea54838db3c59022299298ed968a5a163"
+        }
+      ],
+      "selected_characters": 697938
+    }
+  ]
+}
