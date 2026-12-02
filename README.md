@@ -11,6 +11,7 @@ Python 3.12. Установите зависимости из `requirements.txt`
 ```powershell
 python bench.py --server .tools/llama/llama-server.exe --model-file .tools/model.gguf
 python analyze.py runs/<run_id> --log
+python make_report.py runs/<run_id> --output report.pdf
 python -m mlflow ui --backend-store-uri sqlite:///mlflow.db
 ```
 

@@ -47,9 +47,15 @@ class PromptBuilder:
         length = request.prompt_tokens
         count = length - 32
         visited = set()
+        closest = count
         for _ in range(16):
             if count in visited:
-                break
+                count = next(
+                    (candidate for delta in range(1, 16)
+                     for candidate in (closest - delta, closest + delta)
+                     if candidate not in visited),
+                    count,
+                )
             visited.add(count)
             excerpt = self.post("/detokenize", {"tokens": ids[:count]})["content"]
             messages = [{"role": "user", "content": prefix + excerpt}]
@@ -57,6 +63,7 @@ class PromptBuilder:
             measured = len(self.tokenize(rendered, special=True))
             if measured == length:
                 return messages
+            closest = count
             count += length - measured
         raise ValueError(f"cannot reach {length} prompt tokens for {request.id}")
 
@@ -73,7 +80,8 @@ async def timed_chat(client, model, request, messages):
     try:
         stream = await client.chat.completions.create(
             model=model, messages=messages, max_tokens=request.output_tokens,
-            temperature=0, seed=42, stream=True, stream_options={"include_usage": True},
+            temperature=0, top_p=1.0, seed=42, stream=True,
+            stream_options={"include_usage": True},
             extra_body={"ignore_eos": True, "cache_prompt": request.cache},
         )
         async with stream:
