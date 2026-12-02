@@ -156,7 +156,9 @@ def analyze(run):
                       if row["ttft_p90"] is not None]
             ax.plot([x for x, _, _ in points], [y for _, y, _ in points], "o-", color="#176482")
             for x, y, level in points:
-                ax.annotate(f"c={level}", (x, y), xytext=(6, 6), textcoords="offset points")
+                ax.annotate(f"c={level}", (x, y), xytext=(-6, 6) if level == 4 else (6, 6),
+                            ha="right" if level == 4 else "left", textcoords="offset points")
+            ax.margins(y=0.12)
             ax.axhline(config["slo"]["ttft_s"], ls="--", color="#d87031", label="Предел TTFT")
             ax.legend()
         save_figure(report / "load.png", "Выходные токены в секунду", "p90 TTFT, с", load_plot)
